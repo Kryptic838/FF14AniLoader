@@ -1,0 +1,15 @@
+[
+  {
+    "Author": "Kryptic838",
+    "Name": "FF14 Ani Loader",
+    "InternalName": "SamplePlugin",
+    "Punchline": "Emote mod menu",
+    "Description": "Plays Penumbra emote mods from a menu.",
+    "AssemblyVersion": "1.0.0.0",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 0,
+    "RepoUrl": "https://github.com/Kryptic838/FF14AniLoader",
+    "DownloadLinkInstall": "https://github.com/Kryptic838/FF14AniLoader/releases/download/Aniloader/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Kryptic838/FF14AniLoader/releases/download/Aniloader/latest.zip"
+  }
+]
