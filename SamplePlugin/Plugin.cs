@@ -17,7 +17,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
     [PluginService] internal static IDataManager DataManager { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
-
+    [PluginService] internal static IChatGui ChatGui { get; private set; } = null!;
     private const string CommandName = "/pmycommand";
 
     public Configuration Configuration { get; init; }

@@ -37,9 +37,14 @@ public partial class MainWindow : Window, IDisposable
             MinimumSize = new Vector2(375, 330),
             MaximumSize = new Vector2(float.MaxValue, float.MaxValue)
         };
+        InitGroup();
     }
 
-    public void Dispose() => StopAll();
+    public void Dispose()
+    {
+        DisposeGroup();
+        StopAll();
+    }
 
     private void LoadMods()
     {
@@ -88,7 +93,7 @@ public partial class MainWindow : Window, IDisposable
         new TrySetModPriority(Plugin.PluginInterface)
             .Invoke(collection.Id, folder, 999999);
         Plugin.Log.Information($"Enable {folder} in {collection.Name}: {result}");
-
+        ApplyRole(collection.Id, folder);
         new RedrawObject(Plugin.PluginInterface).Invoke(0);
 
         active = (collection.Id, folder);
@@ -160,6 +165,8 @@ public partial class MainWindow : Window, IDisposable
         if (entries == null || ImGui.Button("Refresh"))
             LoadMods();
 
+        DrawGroup();
+        DrawRole();
         if (ImGui.Button("Play queue / Skip"))
             PlayNext();
         ImGui.SameLine();
@@ -195,6 +202,9 @@ public partial class MainWindow : Window, IDisposable
 
             if (ImGui.SmallButton($"+##{folder}{id}"))
                 queue.Add((folder, mod, emote, id, seconds));
+            ImGui.SameLine();
+            if (ImGui.SmallButton($"Group##{folder}{id}"))
+                Invite(id, mod);
             ImGui.SameLine();
             if (ImGui.Selectable($"{emote} - {mod}##{folder}{id}"))
             {
